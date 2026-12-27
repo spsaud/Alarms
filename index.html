@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>متابعة تنبيهات الفروع</title>
+<meta name="claude:search" content="صفحة عربية للجوال تقرأ دردشة تنبيهات واتساب المصدّرة وتحولها إلى تقارير مفهومة للفروع والصرافات. ترفع الملف أو تلصق النص، وتختار الأرقام التي تتابعها، ثم تنسخ التقارير. البيانات تبقى في المتصفح.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="تنبيهات الفروع"><meta name="theme-color" content="#4f46e5">
+<style>
+:root{--bg:#f3f4f6;--card:#fff;--tx:#16181d;--mu:#646a75;--ln:#dde0e5;--ac:#1f5fbf;--on:#fff;--ok:#1b7a43;--bad:#b3261e;--okbg:#e5f4ea}
+@media(prefers-color-scheme:dark){:root{--bg:#111316;--card:#1b1e23;--tx:#eceef1;--mu:#9aa1ac;--ln:#30343c;--ac:#6ea8ff;--on:#0b1424;--ok:#6fd195;--bad:#ff8a80;--okbg:#17301f}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.6 -apple-system,system-ui,sans-serif;padding:10px 10px 90px;max-width:640px;margin-inline:auto}
+button,input,select,textarea{font:inherit;color:var(--tx);background:var(--card);border:1px solid var(--ln);border-radius:10px;padding:8px 12px}
+input[type=checkbox]{width:22px;height:22px;padding:0;accent-color:var(--ac)}
+button.p{background:var(--ac);border-color:var(--ac);color:var(--on)}button[aria-pressed=true]{border-color:var(--ac);color:var(--ac);font-weight:700}
+.row{display:flex;gap:6px;margin-bottom:8px;flex-wrap:wrap}.row>*{flex:1;min-width:0}
+.card{background:var(--card);border:1px solid var(--ln);border-radius:14px;padding:12px;margin-bottom:10px}
+.card.done{border-color:var(--ok);background:var(--okbg)}
+.mu{color:var(--mu);font-size:14px}.open{color:var(--bad);font-weight:700}.ok{color:var(--ok);font-weight:700}
+h2{font-size:15px;color:var(--mu);margin:14px 4px 6px}
+textarea{width:100%;min-height:90px}
+.bar{position:fixed;inset-inline:0;bottom:0;background:var(--card);border-top:1px solid var(--ln);padding:10px 10px calc(10px + env(safe-area-inset-bottom));display:flex;gap:8px;justify-content:center}
+.chip{flex:0 0 auto!important;padding:4px 10px}[hidden]{display:none!important}
+body{background:linear-gradient(180deg,rgba(99,102,241,.16),transparent 320px) no-repeat var(--bg)}
+header{background:linear-gradient(120deg,#4f46e5,#7c3aed,#0ea5a4,#4f46e5);background-size:300% 300%;animation:flow 9s ease infinite;color:#fff;border-radius:20px;padding:14px 16px;margin-bottom:10px;box-shadow:0 8px 22px rgba(79,70,229,.3)}
+header b{font-size:21px;display:block}header .row{margin:10px 0 0}
+header .row button{background:rgba(255,255,255,.18);border-color:transparent;color:#fff}
+header .row button[aria-pressed=true]{background:#fff;color:#4f46e5}
+header .edit{width:100%;background:#fbbf24;border:0;color:#2b1d00;font-weight:700}
+button{transition:transform .12s,background .25s,color .25s}button:active{transform:scale(.94)}
+button.p{background:linear-gradient(120deg,#4f46e5,#7c3aed);color:#fff;border:0}
+#tabs button[aria-pressed=true]{background:#4f46e5;border-color:#4f46e5;color:#fff}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}
+.stats div{border-radius:14px;padding:8px;text-align:center;color:#fff;font-size:13px;animation:up .4s both}.stats b{display:block;font-size:22px}
+.card{box-shadow:0 3px 12px rgba(20,20,60,.08);animation:up .45s both}
+.card.r{border-inline-start:6px solid #f59e0b}.card.r.live{border-inline-start-color:#e11d48}.card.r.done{border-inline-start-color:#16a34a}
+.live .open{animation:pulse 1.4s infinite}
+h2{color:#6366f1}
+.br{display:flex;gap:8px;align-items:center;justify-content:space-between;animation:up .3s both;padding:8px 12px}
+.br b{font-size:18px}.del{color:var(--bad);border-color:var(--bad);flex:0 0 auto}
+@keyframes up{from{opacity:0;transform:translateY(14px)}}@keyframes flow{50%{background-position:100% 50%}}@keyframes pulse{50%{opacity:.35}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.st{padding:2px 14px;border-radius:99px;color:#fff;font-size:15px}.st.closed{background:#15803d}.st.opened{background:#e11d48;animation:pulse 1.4s infinite}
+.num{font-size:20px;font-weight:700;margin-top:6px}
+.card.r{border-inline-start-color:#16a34a}.card.r.live{border-inline-start-color:#e11d48}
+.card.done,.card.r.done{background:var(--bg);border-style:dashed;border-inline-start-color:#9ca3af}
+.sub{margin-top:10px;padding-top:8px;border-top:2px dashed var(--ln);color:var(--bad);font-weight:700}
+.type{font-size:19px;font-weight:700;background:rgba(245,158,11,.18);border-radius:10px;padding:8px 10px;margin:4px 0 8px}
+</style></head><body>
+<header><b>📡 متابعة التنبيهات</b><span>فروعك وصرافاتك في مكان واحد</span><div class="row" id="secs"></div><button class="edit" id="edit">✏️ إضافة أو حذف الفروع</button></header>
+<div class="card">
+ <label class="mu" for="file">ارفع ملف الدردشة (zip أو txt)</label>
+ <input type="file" id="file" accept=".zip,.txt,text/plain,application/zip" style="width:100%">
+ <details><summary class="mu">أو الصق الرسائل</summary><textarea id="paste" aria-label="الصق الرسائل هنا"></textarea><button class="p" id="add" style="width:100%">قراءة النص</button></details>
+ <div id="msg" aria-live="polite"></div>
+</div>
+<div class="row" id="tabs"></div>
+<div id="view"></div>
+<div class="bar" id="bar"><button id="all">تحديد الكل</button><button class="p" id="copy">نسخ المحدد</button></div>
+<script>
+"use strict";
+const DEF="259 330 336 103 987 345 246 262 443 228 563 424 324 322 635 409 379 201 458 550".split(" ");
+let S={recs:{},branches:DEF.slice(),atms:[],atmb:{},last:0},sec="b",tab="new",pick="",only=false,byB=false,limit=60,sel=new Set(),shown=[],dbc=null;
+const $=id=>document.getElementById(id);
+function el(t,a,...k){const e=document.createElement(t);for(const n in a||{}){if(n.startsWith("on"))e[n]=a[n];else if(n in e&&n!=="list")e[n]=a[n];else e.setAttribute(n,a[n])}e.append(...k.filter(x=>x!=null&&x!==false));return e}
+const say=(t,bad)=>{$("msg").textContent=t;$("msg").className=bad?"open":"ok"};
+
+/* storage */
+function idb(){return dbc||(dbc=new Promise((res,rej)=>{const r=indexedDB.open("alerts",1);r.onupgradeneeded=()=>r.result.createObjectStore("k");r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}))}
+async function save(){try{const d=await idb();await new Promise((res,rej)=>{const t=d.transaction("k","readwrite");t.objectStore("k").put(S,"s");t.oncomplete=res;t.onerror=t.onabort=()=>rej(t.error)})}catch(e){say("تنبيه: المتصفح ما قدر يحفظ البيانات. خذ نسخة احتياطية.",true)}}
+async function load(){try{const d=await idb();const v=await new Promise((res,rej)=>{const q=d.transaction("k").objectStore("k").get("s");q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error)});if(v)S=v;S.atmb=S.atmb||{}}catch(e){say("تعذر فتح الحفظ في هذا المتصفح.",true)}}
+
+/* parsing */
+function parse(text){
+ text=text.replace(/[\u200e\u200f\u202a-\u202e\u2066-\u2069]/g,"").replace(/\*/g,"").replace(/\r/g,"");
+ const out=[];
+ for(const c of text.split(/(?=Alert ID\s*:)/)){
+  const g=n=>{const m=c.match(new RegExp("(?:^|\\n)[ \\t]*"+n+"[ \\t]*:[ \\t]*([^\\n]+)"));return m?m[1].trim():""};
+  const id=(g("Alert ID").match(/Alert\w+/)||[])[0],time=n=>(g(n).match(/\d{4}-\d\d-\d\d \d\d:\d\d:\d\d/)||[""])[0];
+  const s=time("Alert Time"),e=time("Cleared Alert Time"),loc=g("Impacted Location");
+  if(!id||!s||!loc)continue;
+  const sys=g("Impacted System"),r={id,t:e?"C":"I",s,e,sev:g("Severity")};
+  if(sys){r.sec="a";r.code=sys.replace(/^ATM\s*-\s*/i,"").toUpperCase();r.name=loc;
+   let m;if(m=c.match(/silent in the last (\d+) hour/i))r.kind="الصراف صامت (ما يستجيب) من "+(m[1]==="2"?"ساعتين":m[1]+" ساعات");
+   else if(m=c.match(/No transactions in the last (\d+) hour/i))r.kind="ما فيه عمليات من "+(m[1]==="2"?"ساعتين":m[1]+" ساعات");
+   else if(m=c.match(/Remaining balance is ([\d.]+)%/i)){r.kind="النقد قليل، المتبقي "+m[1]+"%";const a=c.match(/Remaining Cash is ([\d,.]+)\s*SR/i);if(a)r.kind+=" ("+Number(a[1].replace(/,/g,"")).toLocaleString("en")+" ريال)"}
+   else if(/Transactions are back to normal/i.test(c))r.back=1;
+  }else{const m=loc.match(/^(\d+)([A-Z]?)\s*-\s*(.*)$/);if(!m)continue;r.sec="b";r.num=m[1];r.f=m[2];r.name=m[3];
+   const n=c.match(/No transaction for the last (\d+) minutes/i);if(n)r.min=+n[1];
+   const k=c.match(/Classification:\s*([^\n.]+)/i);if(k)r.cls=k[1].trim()}
+  r.k=[r.sec,id,r.t,e||s].join("|");out.push(r)}
+ return out}
+async function ingest(text){
+ const list=parse(text);
+ if(!list.length){say("ما لقيت أي تنبيه في هذا النص.",true);return}
+ const batch=Date.now();let n=0;
+ for(const r of list)if(!S.recs[r.k]){r.batch=batch;S.recs[r.k]=r;n++}
+ S.last=batch;tab="new";sel.clear();limit=60;
+ const mine=visible("b").concat(visible("a")).filter(r=>r.fresh).length;
+ say(n?"تمت القراءة: "+mine+" تقرير جديد أو محدّث يخصك.":"ما فيه شي جديد، كل الرسائل مسجلة من قبل.");
+ render();await save()}
+async function unzip(buf){
+ const v=new DataView(buf),u=new Uint8Array(buf);let p=buf.byteLength-22;
+ while(p>=0&&v.getUint32(p,true)!==0x06054b50)p--;
+ if(p<0)throw Error("zip");
+ let o=v.getUint32(p+16,true);
+ for(let i=v.getUint16(p+10,true);i>0;i--){
+  const m=v.getUint16(o+10,true),size=v.getUint32(o+20,true),nl=v.getUint16(o+28,true),lo=v.getUint32(o+42,true);
+  const name=new TextDecoder().decode(u.subarray(o+46,o+46+nl));
+  if(/\.txt$/i.test(name)){const st=lo+30+v.getUint16(lo+26,true)+v.getUint16(lo+28,true),d=u.slice(st,st+size);
+   if(m===0)return new TextDecoder().decode(d);
+   return new Response(new Blob([d]).stream().pipeThrough(new DecompressionStream("deflate-raw"))).text()}
+  o+=46+nl+v.getUint16(o+30,true)+v.getUint16(o+32,true)}
+ throw Error("notxt")}
+
+/* views */
+const br=c=>(S.atmb||{})[c]||"";
+const num=(a,b)=>a.localeCompare(b,"en",{numeric:true});
+const mineList=s=>[...(s==="b"?S.branches:S.atms)].sort((a,b)=>a.localeCompare(b,"en",{numeric:true})), keyOf=r=>r.sec==="b"?r.num:r.code;
+function visible(s){
+ const set=new Set(mineList(s)),g=new Map();
+ for(const r of Object.values(S.recs))if(r.sec===s&&set.has(keyOf(r))&&!(s==="b"&&r.f==="F")){if(!g.has(r.id))g.set(r.id,[]);g.get(r.id).push(r)}
+ return [...g.values()].map(recs=>{
+  const cl=recs.filter(r=>r.t==="C").sort((a,b)=>a.e.localeCompare(b.e)),base=cl.length?cl:recs;
+  return{...base[0],k:s+"|"+base[0].id,recs,cl,last:cl.length?cl[cl.length-1].e:base[0].s,fresh:recs.some(r=>r.batch===S.last),
+   copied:base.some(r=>r.copied),more:base.some(r=>r.copied)&&base.some(r=>!r.copied)}
+ }).sort((a,b)=>b.last.localeCompare(a.last))}
+const M=["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
+const day=s=>+s.slice(8,10)+" "+M[+s.slice(5,7)-1];
+const when=s=>{const h=+s.slice(11,13);return day(s)+"، "+(h%12||12)+s.slice(13,19)+(h<12?" ص":" م")};
+function dur(a,b){const t=x=>Date.parse(x.replace(" ","T")+"Z");const m=Math.round((t(b)-t(a))/60000),d=Math.floor(m/1440),h=Math.floor(m%1440/60),n=m%60,p=[];
+ if(d)p.push(d===1?"يوم":d===2?"يومين":d+" أيام");if(h)p.push(h===1?"ساعة":h===2?"ساعتين":h+(h<11?" ساعات":" ساعة"));if(n||!p.length)p.push(n+" دقيقة");return p.join(" و")}
+function lines(r){
+ const same=Object.values(S.recs).filter(x=>x.sec===r.sec&&x.id===r.id),ini=same.find(x=>x.t==="I")||{};
+ const sev=r.sev||ini.sev||"",ar={major:"عالية",critical:"حرجة",silent:"صامت"}[sev.toLowerCase()];
+ const L=[r.e?"✅ إغلاق التنبيه":"🔴 تنبيه مفتوح (ما انغلق)",r.sec==="b"?"الفرع: "+r.num:(br(r.code)?"الفرع: "+br(r.code)+" · ":"")+"الصراف: "+r.code];
+ let type;if(r.sec==="b"){const min=r.min||ini.min;type=min?"ما فيه أي عملية لمدة "+min+" دقيقة":"توقف العمليات (رسالة البداية ما هي في الملف)"}else type=r.kind||ini.kind||(r.back?"توقف العمليات (ورجعت طبيعية)":"تنبيه صراف");
+ L.push("⚠️ "+type);
+ const info=[];if(sev)info.push("• الخطورة: "+(ar?ar+" ("+sev+")":sev));
+ const alert=["• وقت التنبيه: "+when(r.s),...info];if(r.sec==="a")alert.push("• الموقع: "+r.name);
+ if(!ini.k)alert.push("(رسالة البداية ما هي في الملف، والوقت من رسالة الإغلاق)");
+ if(!r.e)L.push(...alert,"• الإغلاق: ما انغلق للحين");
+ else{
+  L.push("• وقت الإغلاق"+(r.cl.length>1?" (أول مرة)":"")+": "+when(r.e),"• المدة: "+dur(r.s,r.e),"• عدد مرات الإغلاق: "+r.cl.length);
+  if(r.cl.length>1){let d=day(r.e);
+   L.push("• الإغلاقات التالية: "+r.cl.slice(1).map(x=>{const h=+x.e.slice(11,13),t=(h%12||12)+x.e.slice(13,16)+(h<12?" ص":" م"),n=day(x.e),o=n===d?t:t+" ("+n+")";d=n;return o}).join("، "))}
+  L.push("🔴 رسالة التنبيه",...alert)}
+ return{L,iniCopied:!!r.e&&!r.copied&&!!ini.copied}}
+const text=r=>lines(r).L.join("\n");
+function card(r){
+ const {L,iniCopied}=lines(r);
+ const cb=el("input",{type:"checkbox",checked:sel.has(r.k),"aria-label":"تحديد "+L[1],onchange:()=>{cb.checked?sel.add(r.k):sel.delete(r.k);count()}});
+ return el("div",{className:"card r"+(r.e?"":" live")+(r.copied?" done":"")},
+  el("label",{style:"display:flex;gap:10px;align-items:center;font-weight:700"},cb,el("span",{className:"st "+(r.e?"closed":"opened")},L[0])),
+  el("div",{className:"num"},L[1]),
+  el("div",{className:"type"},L[2]),
+  ...L.slice(3).map(t=>el("div",{className:t.startsWith("🔴")?"sub":t.includes("ما انغلق")?"open":""},t)),
+  iniCopied?el("div",{className:"mu"},"سبق نسخت تقرير بداية هذا التنبيه"):null,
+  r.more?el("div",{className:"open"},"وصلت رسالة إغلاق جديدة بعد ما نسخته"):null,
+  el("div",{className:"row",style:"margin:8px 0 0;align-items:center"},
+   el("button",{onclick:()=>copy([r])},r.copied?"نسخ مرة ثانية":"نسخ"),
+   el("span",{className:"ok"},r.copied?"✓ تم النسخ":"")))}
+const count=()=>{$("copy").textContent="نسخ المحدد ("+sel.size+")"};
+function toggle(label,on,fn){return el("button",{"aria-pressed":String(on),onclick:fn},label)}
+function render(){
+ $("secs").replaceChildren(toggle("تنبيهات الفروع",sec==="b",()=>go("b")),toggle("الصرافات",sec==="a",()=>go("a")));
+ const vis=visible(sec),fresh=vis.filter(r=>r.fresh);
+ const tb=(id,l)=>toggle(l,tab===id,()=>{tab=id;sel.clear();limit=60;render()});
+ $("tabs").replaceChildren(tb("new","الجديد ("+fresh.length+")"),tb("log","السجل ("+vis.length+")"),tb("mine",sec==="b"?"فروعي":"صرافاتي"));
+ $("edit").textContent=sec==="b"?"✏️ إضافة أو حذف الفروع":"✏️ إضافة أو حذف الصرافات";
+ const V=$("view");V.replaceChildren();$("bar").hidden=tab==="mine";
+ if(tab==="mine"){mine(V);return}
+ let list=tab==="new"?fresh:vis;
+ const st=(n,l,c)=>el("div",{style:"background:"+c},el("b",null,String(n)),l);
+ V.append(el("div",{className:"stats"},st(vis.length,"كل التقارير","#4f46e5"),st(vis.filter(r=>!r.e).length,"مفتوح","#e11d48"),st(vis.filter(r=>!r.copied).length,"ما انّسخ","#d97706")));
+ const s=el("select",{"aria-label":"اختيار",onchange:()=>{pick=s.value;sel.clear();render()}},el("option",{value:""},sec==="b"?"كل الفروع":"كل الصرافات"),
+  ...(sec==="b"?mineList(sec):[...new Set(S.atms.map(br).filter(Boolean))].sort(num)).map(n=>el("option",{value:n},sec==="b"?n:"فرع "+n)));
+ s.value=pick;
+ V.append(el("div",{className:"row"},s),el("div",{className:"row"},toggle("غير المنسوخ فقط",only,()=>{only=!only;sel.clear();render()}),toggle("ترتيب حسب الفرع",byB,()=>{byB=!byB;render()})));
+ const grp=r=>r.sec==="b"?r.num:br(r.code);
+ if(pick)list=list.filter(r=>grp(r)===pick);if(only)list=list.filter(r=>!r.copied);
+ if(byB)list=[...list].sort((a,b)=>num(grp(a),grp(b)));
+ shown=list;
+ if(!list.length)V.append(el("div",{className:"card mu"},sec==="a"&&!S.atms.length?"استورد قائمة صرافاتك من تبويب \"صرافاتي\".":!Object.keys(S.recs).length?"ارفع الدردشة عشان تظهر التقارير.":tab==="new"?"ما فيه تقارير جديدة.":"ما فيه تقارير."));
+ let h="";for(const r of list.slice(0,limit)){const t=byB?(grp(r)?"فرع "+grp(r):"بدون فرع"):day(r.last)+" "+r.last.slice(0,4);if(t!==h){h=t;V.append(el("h2",null,t))}V.append(card(r))}
+ if(list.length>limit)V.append(el("button",{style:"width:100%",onclick:()=>{limit+=60;render()}},"عرض المزيد ("+(list.length-limit)+")"));
+ count()}
+function go(s){sec=s;pick="";sel.clear();limit=60;tab="new";render()}
+function mine(V){
+ const b=sec==="b",key=b?"branches":"atms";
+ const inp=el("input",{placeholder:b?"رقم الفرع":"رقم الصراف","aria-label":b?"رقم الفرع":"رقم الصراف"});
+ const add=()=>{const t=inp.value.replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d)).toUpperCase().split(/[\s,،]+/).filter(x=>b?/^\d+$/.test(x):/^[A-Z0-9]{5,}$/.test(x));
+  if(!t.length){say("اكتب رقم صحيح.",true);return}S[key]=[...new Set([...S[key],...t])];say("تمت الإضافة.");render();save()};
+ if(!b){const f=el("input",{type:"file",hidden:true,accept:".txt,text/plain",onchange:async()=>importAtms(await f.files[0].text())});
+  V.append(f,el("button",{className:"p",style:"width:100%;margin-bottom:8px",onclick:()=>f.click()},"📥 استيراد قائمة الصرافات"))}
+ V.append(el("div",{className:"row"},inp,el("button",{className:"p",style:"flex:0 0 auto",onclick:add},"إضافة")),
+  el("div",{className:"mu"},"تقدر تلصق عدة أرقام مرة وحدة. للتعديل احذف الرقم وأضف الصحيح."),
+  el("h2",null,(b?"فروعك":"صرافاتك")+" ("+S[key].length+")"),
+  ...(b?mineList(sec):[...S.atms].sort((x,y)=>num(br(x),br(y))||num(x,y))).map(n=>el("div",{className:"card br"},el("b",null,n),el("span",{className:"mu",style:"flex:1"},b?"":br(n)?"فرع "+br(n):(Object.values(S.recs).find(r=>r.sec===sec&&keyOf(r)===n&&r.f!=="F")||{}).name||""),
+   el("button",{className:"del",onclick:e=>{const x=e.currentTarget;if(x.dataset.sure){S[key]=S[key].filter(v=>v!==n);pick="";render();save()}else{x.dataset.sure=1;x.textContent="تأكيد الحذف؟"}}},"🗑 حذف"))),
+  el("h2",null,"النسخة الاحتياطية"),
+  el("div",{className:"row"},el("button",{onclick:backup},"حفظ نسخة"),el("button",{onclick:()=>rf.click()},"استرجاع نسخة")));
+ const rf=el("input",{type:"file",hidden:true,accept:".json,application/json",onchange:async()=>{try{const d=JSON.parse(await rf.files[0].text());if(!d.recs||!Array.isArray(d.branches))throw 0;
+   S={recs:{...d.recs,...S.recs},branches:[...new Set(d.branches.map(String))],atms:[...new Set([...S.atms,...(d.atms||[]).map(String)])],last:Math.max(S.last,d.last||0),atmb:{...(d.atmb||{}),...S.atmb}};
+   for(const k in d.recs)if(d.recs[k].copied)S.recs[k].copied=d.recs[k].copied;say("تم الاسترجاع.");render();await save()}catch(e){say("الملف مو نسخة احتياطية صحيحة.",true)}}});
+ V.append(rf)}
+function importAtms(t){
+ let n=0,bad=0;
+ for(const line of t.split(/\n/)){const [b,...codes]=line.trim().toUpperCase().split(/[\s,،]+/);if(!b)continue;
+  if(!/^\d{3}$/.test(b)){bad++;continue}
+  for(const c of codes)if(/^[A-Z0-9]{8,12}$/.test(c)){S.atmb[c]=b;if(!S.atms.includes(c)){S.atms.push(c);n++}}else bad++}
+ pick="";say(n?"تمت إضافة "+n+" صراف.":bad?"ما قدرت أقرأ القائمة.":"كل الصرافات مضافة من قبل.",!n&&bad>0);render();save()}
+let dl=null;
+async function backup(){
+ if(!dl){const a=el("a",{href:URL.createObjectURL(new Blob([JSON.stringify(S)],{type:"application/json"})),download:"alerts-backup.json"});document.body.append(a);a.click();a.remove();say("تم تجهيز النسخة.");return}
+ try{await dl.save({filename:"alerts-backup.json",data:JSON.stringify(S)});say("تم تجهيز النسخة.")}catch(e){say("ما تم حفظ النسخة.",true)}}
+async function copy(rs){
+ if(!rs.length){say("حدد تقرير أول.",true);return}
+ const t=rs.map(text).join("\n\n――――――\n\n");
+ const done=()=>{const now=Date.now();rs.forEach(r=>(r.cl.length?r.cl:r.recs).forEach(x=>x.copied=now));sel.clear();say("تم نسخ "+rs.length+" تقرير.");render();save()};
+ try{await navigator.clipboard.writeText(t);done();return}catch(e){}
+ const a=el("textarea",{value:t,readOnly:true});document.body.append(a);a.select();a.setSelectionRange(0,t.length);
+ let ok=false;try{ok=document.execCommand("copy")}catch(e){}
+ if(ok){a.remove();done();return}
+ const box=el("div",{className:"card"},el("div",null,"انسخ النص يدويًا من هنا ثم اضغط \"نسخته\""),a,el("div",{className:"row"},el("button",{className:"p",onclick:()=>{box.remove();done()}},"نسخته"),el("button",{onclick:()=>box.remove()},"إلغاء")));
+ $("view").prepend(box);box.scrollIntoView()}
+$("edit").onclick=()=>{tab="mine";render();$("view").scrollIntoView({behavior:"smooth"})};
+$("file").onchange=async()=>{const f=$("file").files[0];if(!f)return;say("جاري القراءة...");
+ try{const b=await f.arrayBuffer(),u=new Uint8Array(b,0,Math.min(2,b.byteLength));await ingest(u[0]===80&&u[1]===75?await unzip(b):new TextDecoder().decode(b))}catch(e){say("ما قدرت أقرأ الملف. تأكد إنه تصدير دردشة واتساب.",true)}$("file").value=""};
+$("add").onclick=async()=>{await ingest($("paste").value);if($("msg").className==="ok")$("paste").value=""};
+$("all").onclick=()=>{const all=shown.every(r=>sel.has(r.k));sel=new Set(all?[]:shown.map(r=>r.k));render()};
+$("copy").onclick=()=>copy(shown.filter(r=>sel.has(r.k)));
+load().then(render);
+window.claude?.use?.("downloads").then(d=>dl=d);
+</script></body></html>
